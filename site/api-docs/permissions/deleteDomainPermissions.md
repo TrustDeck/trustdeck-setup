@@ -1,3 +1,12 @@
 ---
-summary: Delete domain permissions
+summary: Remove domain permissions of a user
+permissions: [domain domain:manage-permissions]
+responses:
+  204: The permissions were removed.
+  200: The request contains no valid entry. Nothing was removed.
+  206: Some permissions could not be removed, for example because the user does not have them.
+  403: You may not remove any of the permissions.
 ---
+The request is a list. Each entry contains `subjectId` (the same as `userId`), `resourceType` `DOMAIN`, `domainName` and `action`.
+
+You can only remove actions you hold yourself on the domain.
