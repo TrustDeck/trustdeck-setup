@@ -7,7 +7,7 @@ responses:
   404: The project or the parent domain (`superDomainName`) does not exist.
   406: The domain name cannot be used in a URL.
   410: The project has already ended.
-  422: "`name`, `prefix` or `projectAbbreviation` is missing, the parent domain belongs to another project, or creation failed."
+  422: "`name`, `prefix` or `projectAbbreviation` is missing, the request contains settings that need [Create a domain with all settings](/trustdeck-setup/rest-api/reference/operations/createdomaincomplete/) (for example `algorithm`), the parent domain belongs to another project, or creation failed."
 ---
 Creates a domain in a project. `name`, `prefix` and `projectAbbreviation` are
 required. With `superDomainName` the domain becomes the child of a domain in
