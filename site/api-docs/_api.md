@@ -13,7 +13,7 @@ tags:
   - { name: Administration, description: Operator-only maintenance endpoints. Destructive. }
 ---
 REST API of the TrustDeck backend. All endpoints except `GET /api/health`
-require a bearer token from your instance's Keycloak realm; see
+require a bearer token from your instance's Keycloak realm. See
 [Authentication](/trustdeck-setup/rest-api/authentication/). Status codes that
 all endpoints share are explained in
 [Errors and status codes](/trustdeck-setup/rest-api/errors/).

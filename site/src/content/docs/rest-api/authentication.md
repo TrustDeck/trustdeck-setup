@@ -53,7 +53,7 @@ If Keycloak is behind a proxy, make sure the externally visible URL matches what
 A valid token only proves who you are. What you may do is decided by **permissions stored in TrustDeck's database**. Each permission links the token's subject (`sub`) to an action on a resource.
 
 - Permissions exist on four levels: **global** (e.g. `project:create`, `domain:create`), **project** (e.g. `project:read`), **domain** (e.g. `pseudonym:create`) and **entity type** (e.g. `entity:create`). All actions are listed in `src/main/resources/application.yml` under `app.permissions`.
-- Whoever creates a project, domain or entity type automatically gets all permissions on it.
+- Whoever creates a project, domain or project entity type automatically gets all permissions on it.
 - `GET /api/permissions/me` lists your current permissions.
 - Each operation in the [API reference](/trustdeck-setup/rest-api/reference/) names the permission it needs.
 - The first administrator gets the global permissions from a script, see [Quickstart](/trustdeck-setup/quickstart/#4-give-yourself-permissions).
@@ -142,6 +142,7 @@ What to check:
 
 - `GET /api/permissions/me` with the same token. Is the action listed for this resource?
 - The operation's page in the [API reference](/trustdeck-setup/rest-api/reference/) names the required permission.
+- Is the project, domain or entity type in the path spelled correctly? An unknown one is also answered with `403`.
 
 ## Notes for dev vs. prod
 

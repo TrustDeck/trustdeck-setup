@@ -35,7 +35,7 @@ In practice:
 
 A **domain** is a configuration unit that defines how pseudonyms are managed. Each domain encapsulates:
 
-- Project (every domain belongs to exactly one project; `projectAbbreviation` is required when creating it)
+- Project (every domain belongs to exactly one project, and `projectAbbreviation` is required when creating it)
 - Validity period (start/end dates)
 - Enforcement rules (whether to enforce validity constraints)
 - Prefix (prepended to generated pseudonyms)
@@ -64,7 +64,7 @@ The algorithm is inherited as a whole, including alphabet, length, padding chara
 |---|---|
 | name | `RANDOM` |
 | alphabet | `A–Z` and `0–9` |
-| pseudonymLength | 16; for random algorithms calculated from the desired size (see [self configuration](#self-configuration-of-algorithms)) |
+| pseudonymLength | 16, for random algorithms calculated from the desired size (see [self configuration](#self-configuration-of-algorithms)) |
 | paddingCharacter | `0` |
 | addCheckDigit | true |
 | lengthIncludesCheckDigit | true |
@@ -226,11 +226,11 @@ TrustDeck can apply a check digit (based on Luhn mod n) depending on domain conf
 A **project** is the top-level container. It holds domains (ACE) and entities (KING). Projects provide:
 
 - Organizational boundaries for domains and entities
-- Metadata (name, abbreviation, start/end dates; default validity 10 years)
+- Metadata (name, abbreviation, start/end dates, default validity 10 years)
 - Configuration flags (`storeEntities`, `storePseudonyms`)
 - Access control via TrustDeck permissions on the project
 
-The abbreviation identifies the project in all URLs (`/api/projects/{projectAbbreviation}/...`) and cannot be changed after creation. The name can be changed.
+The abbreviation identifies the project in all URLs (`/api/projects/{projectAbbreviation}/...`) and can only change while no domains, entity types or entities belong to the project. The name can always be changed.
 
 ## Entities
 

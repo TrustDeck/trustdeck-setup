@@ -9,7 +9,7 @@ TrustDeck is an open-source identity management and pseudonymization platform de
 
 - **One service, two modules.** ACE handles pseudonyms and domains, KING handles projects and entities.
 - **Domains carry the rules.** Prefix, algorithm and validity are set per domain and inherited down a domain tree.
-- **Fine-grained permissions.** Every action is checked per project, domain or entity type.
+- **Fine-grained permissions.** Most endpoints need a permission, globally or on a project, domain or entity type.
 - **Everything is audited.** All API requests are logged with who did what, when and from where.
 
 ## What is TrustDeck?
@@ -28,7 +28,7 @@ TrustDeck exposes a **REST API**, authenticates requests using **OIDC/JWT** (Key
 | Pseudonymization | Generate pseudonyms from identifiers using configurable algorithms (e.g., cryptographic hashing, random generation, sequential schemes) with domain-specific settings. |
 | Domain hierarchy | Semantically cluster pseudonyms and organize pseudonymization rules in a tree of domains with inheritance of configuration properties. |
 | Entity management | Register and manage entities using flexible type definitions (schema-driven). |
-| Access control | OAuth2/OIDC authentication with Keycloak; fine-grained permissions per project, domain and entity type, stored in TrustDeck. |
+| Access control | OAuth2/OIDC authentication with Keycloak. Fine-grained permissions per project, domain and entity type, stored in TrustDeck. |
 | Auditing | All API requests are automatically logged with who did what, when, and from where, enabling reliable traceability and data-state reconstruction. |
 | Integration | REST-first design for integration into data pipelines and other services. |
 
@@ -102,7 +102,7 @@ See [Authentication](/trustdeck-setup/rest-api/authentication/).
 
 - **Authentication:** Keycloak issues OIDC/JWT access tokens. Every endpoint except the health check requires one.
 - **Token checks:** TrustDeck accepts only tokens with the configured issuer and audience and a valid signature.
-- **Permissions:** stored in TrustDeck and checked on every request, per project, domain or entity type.
+- **Permissions:** stored in TrustDeck. Most endpoints need one, globally or on a project, domain or entity type.
 - **Audit trail:** all API requests are logged. Entries are kept for 10 years by default.
 
 Details: [Authentication](/trustdeck-setup/rest-api/authentication/) · [Deploy](/trustdeck-setup/deploy/)

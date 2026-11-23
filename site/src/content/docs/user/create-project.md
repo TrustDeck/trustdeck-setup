@@ -23,7 +23,7 @@ To create a new project:
 1. Navigate to the **Project Overview** page
 2. Click on the **New Project** button
 3. Enter the required project information
-4. Confirm that a legal basis (e.g., a consent) exists for the project; a project can't be created without this confirmation
+4. Confirm that a legal basis (e.g., a consent) exists for the project. A project can't be created without this confirmation.
 5. Confirm by clicking **Create project**
 
 ## After Creation

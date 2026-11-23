@@ -62,7 +62,7 @@ What the endpoint does, in a few sentences of Markdown.
 
 After a backend release, run the workflow **Update API spec** (Actions tab) with
 the release tag. It exports the spec of that version and checks `api-docs/`
-against it; the log shows what changed. It does not push anything yet.
+against it. The log shows what changed. It does not push anything yet.
 
 Locally, with Java 21, Maven and Node:
 

@@ -3,8 +3,8 @@ summary: Read or search pseudonyms
 permissions: [domain pseudonym:read, domain pseudonym:search]
 responses:
   200: Found. A search without hits returns an empty list.
-  206: The search found more than 30 pseudonyms; the first 30 are returned.
-  404: The domain does not exist, or nothing matches the identifier or pseudonym.
+  206: The search found more than 30 pseudonyms. The first 30 are returned.
+  404: Nothing matches the identifier or pseudonym.
   410: "Search only: the domain is outside its validity period."
 examples:
   - label: By identifier

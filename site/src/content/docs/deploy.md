@@ -194,4 +194,4 @@ docker logs trustdeck-backend
 Two endpoints are intended for operators only and require global permissions:
 
 - [`DELETE /api/tables/{tableName}`](/trustdeck-setup/rest-api/reference/operations/cleartable/) empties a TrustDeck data table (`table:delete`).
-- [`DELETE /api/roles/{domainName}`](/trustdeck-setup/rest-api/reference/operations/deletedomainrightsandroles/) removes the rights of a domain (`roles:delete`).
+- [`DELETE /api/roles/{domainName}`](/trustdeck-setup/rest-api/reference/operations/deletedomainrightsandroles/) removes the caller's own permissions on a domain (`roles:delete`).

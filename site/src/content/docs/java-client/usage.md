@@ -70,7 +70,7 @@ Domain domain = research.domains().create(Domain.builder()
 
 Project domains expose `getAll()` as `List<ProjectDomain>` summaries from the project route. Their `search(query)` method is deliberately an unfiltered alias of global `client.domains().search(query)` and adds no project query parameter.
 
-For domain create and update calls, a missing `projectAbbreviation` is filled in on a copied payload. Blank or conflicting values are rejected locally; case-insensitive matching preserves the caller's supplied value. This context does not prove or enforce domain ownership; backend authorization remains authoritative.
+For domain create and update calls, a missing `projectAbbreviation` is filled in on a copied payload. Blank or conflicting values are rejected locally. Case-insensitive matching preserves the caller's supplied value. This context does not prove or enforce domain ownership. Backend authorization remains authoritative.
 
 ## Entities
 
@@ -91,7 +91,7 @@ ProjectStatistics projectStatistics = trustdeck.project("research").getStatistic
 SystemStatistics systemStatistics = trustdeck.system().getStatistics();
 ```
 
-By default the statistics avoid scanning large tables, so they can be sampled frequently: project statistics leave the entity and pseudonym counts `null`, and system statistics report PostgreSQL's live-row estimates (`recordCountExact = false`) together with a running insert counter per table (`insertedRecordCount`). Request exact counts explicitly when needed; this scans the tables and can take long for large projects:
+By default the statistics avoid scanning large tables, so they can be sampled frequently: project statistics leave the entity and pseudonym counts `null`, and system statistics report PostgreSQL's live-row estimates (`recordCountExact = false`) together with a running insert counter per table (`insertedRecordCount`). Request exact counts explicitly when needed. This scans the tables and can take long for large projects:
 
 ```java
 ProjectStatistics exactProject = trustdeck.project("research").getStatistics(true);

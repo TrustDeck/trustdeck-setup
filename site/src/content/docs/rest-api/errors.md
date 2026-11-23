@@ -13,7 +13,7 @@ Most errors return the status as a small JSON object:
 { "statusCode": 422, "statusMessage": "Unprocessable Entity" }
 ```
 
-With `Accept: text/plain` the same information comes as text: `422 Unprocessable Entity`. TrustDeck answers in JSON or plain text only; without a supported `Accept` header it uses JSON.
+With `Accept: text/plain` the same information comes as text: `422 Unprocessable Entity`. TrustDeck answers in JSON or plain text only. Without a supported `Accept` header it uses JSON.
 
 `401` and `403` are the exception: their body is just the text `UNAUTHORIZED` or `FORBIDDEN`.
 
@@ -21,11 +21,11 @@ With `Accept: text/plain` the same information comes as text: `422 Unprocessable
 
 **`401 Unauthorized`**: no token, or the token is invalid: expired, wrong issuer, missing audience `trustdeck`, or a bad signature. The response has the header `WWW-Authenticate: Bearer`. See [Troubleshooting](/trustdeck-setup/rest-api/authentication/#troubleshooting).
 
-**`403 Forbidden`**: the token is valid, but you lack the permission for this action on this resource. Each endpoint in the API reference names the permission it needs. `GET /api/permissions/me` shows what you have.
+**`403 Forbidden`**: the token is valid, but you lack the permission for this action on this resource. This is also the answer when the project, domain or entity type in the path does not exist: the permission check comes first, so TrustDeck does not reveal whether it exists. Each endpoint in the API reference names the permission it needs. `GET /api/permissions/me` shows what you have.
 
 **`400 Bad Request`**: a required parameter is missing or has an invalid value.
 
-**`404 Not Found`**: the project, domain, entity type or entity in the path does not exist, or a lookup found nothing.
+**`404 Not Found`**: a lookup found nothing, or a resource referenced in the request (for example a parent domain) does not exist.
 
 **`410 Gone`**: the resource exists but can no longer be used: the project has ended, the entity type is deprecated, the entity is deleted, or the domain is outside its validity period.
 

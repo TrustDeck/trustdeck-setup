@@ -22,7 +22,7 @@ To grant access to a project:
 
 Permissions can be configured at a granular level by selecting checkboxes.
 
-You can only grant permissions you hold yourself; the others are shown but can't be selected. Permissions the user already has can always be kept or removed, even if you don't hold them yourself.
+You can only grant permissions you hold yourself. The others are shown but can't be selected. Permissions the user already has can always be kept or removed, even if you don't hold them yourself.
 
 ## Group-Level Permissions
 

@@ -44,10 +44,8 @@ The client `trustdeck` in the example realm `development` of the dev setup alrea
 
 The configured user must have the TrustDeck permissions required by the operations being performed. For a local test:
 
-1. In the Keycloak admin console (`http://localhost:8081`), switch to the realm `development`.
-2. **Users → Add user**: enter a user name and save.
-3. **Credentials → Set password**: enter a password and turn **Temporary** off.
-4. Give the user permissions with the bootstrap script, as in [Quickstart step 4](/trustdeck-setup/quickstart/#4-give-yourself-permissions), using this user name.
+1. Create a user in the realm `development` with a password that is not temporary, for example in the Keycloak admin console (`http://localhost:8081`).
+2. Give the user permissions with the bootstrap script, as in [Quickstart step 4](/trustdeck-setup/quickstart/#4-give-yourself-permissions), using this user name.
 
 ## 3. Configure the client
 
