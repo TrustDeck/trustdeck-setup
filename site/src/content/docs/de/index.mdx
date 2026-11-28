@@ -1,0 +1,28 @@
+---
+title: TrustDeck-Dokumentation
+description: Open-Source-Software für Pseudonymisierung und Identitätsmanagement für Treuhandstellen in der medizinischen Forschung.
+template: splash
+editUrl: false
+hero:
+  title: TrustDeck-Dokumentation
+  tagline: Open-Source-Software für Pseudonymisierung und Identitätsmanagement für Treuhandstellen in der medizinischen Forschung.
+  actions:
+    - text: Benutzerdokumentation
+      link: /trustdeck-setup/de/user/
+      icon: right-arrow
+    - text: Entwicklerdokumentation
+      link: /trustdeck-setup/de/start/
+      variant: secondary
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Womit möchten Sie beginnen?
+
+<CardGrid>
+  <LinkCard title="Weboberfläche nutzen" description="Projekte, Entitäten und Pseudonyme im Browser verwalten." href="/trustdeck-setup/de/user/" />
+  <LinkCard title="Über die REST API anbinden" description="TrustDeck lokal starten und mit curl das erste Pseudonym erstellen." href="/trustdeck-setup/de/quickstart/" />
+  <LinkCard title="Mit Java anbinden" description="Die TrustDeck-Clientbibliothek aus Maven Central nutzen." href="/trustdeck-setup/de/java-client/getting-started/" />
+  <LinkCard title="Installieren und betreiben" description="Das Backend mit Keycloak und PostgreSQL in Docker betreiben." href="/trustdeck-setup/de/deploy/" />
+  <LinkCard title="TrustDeck verstehen" description="ACE und KING, Projekte, Domänen, Pseudonyme und Entitäten." href="/trustdeck-setup/de/concepts/" />
+</CardGrid>

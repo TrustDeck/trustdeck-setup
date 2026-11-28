@@ -21,6 +21,13 @@ export default defineConfig({
       description: 'Pseudonymization and identity management for medical research.',
       logo: { src: './src/assets/trustdeck-logo.png', alt: 'TrustDeck', replacesTitle: false },
       favicon: '/favicon.png',
+      // English at the root, German under /de/. Pages without a German version
+      // show the English page with a notice.
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        de: { label: 'Deutsch', lang: 'de' },
+      },
       social: [{ icon: 'github', label: 'TrustDeck on GitHub', href: 'https://github.com/TrustDeck' }],
       editLink: { baseUrl: 'https://github.com/TrustDeck/trustdeck-setup/edit/main/site/' },
       pagination: false,

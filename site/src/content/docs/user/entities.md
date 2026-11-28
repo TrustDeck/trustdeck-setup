@@ -3,26 +3,26 @@ title: Create and edit entities
 description: Create, find, change and delete entities in a project.
 ---
 
-The entity pages follow a standard CRUD interaction pattern for project-scoped entities:
+The **Entities** page follows a standard CRUD interaction pattern for project-scoped entities:
 
-- **Create** a new entity from the search page by selecting an entity type and clicking **Create entity**.
-- **Read** existing entities by searching and opening a result.
-- **Update** an entity from the entity details page by clicking **Edit**, changing the fields, and clicking **Save**.
-- **Delete** an entity from the entity details page by clicking **Delete** and confirming the deletion.
+- **Create** a new entity by selecting an entity type and opening the **Add entity** tab.
+- **Read** existing entities by searching and viewing a result.
+- **Update** an entity by clicking **Edit**, changing the fields, and clicking **Save**.
+- **Delete** an entity with the delete icon and confirming the deletion.
 
 Entities represent structured data objects within a project, for example a person, biosample, visit, or other project-specific object.
 
 ## Selecting an entity type
 
-The search and create forms first ask for the entity type. The available types are loaded from the selected project. The selected type determines which fields are shown in the create/edit form.
+Open **Entities** in the project menu and select the entity type from the list. The available types are loaded from the selected project. The selected type determines which fields are shown in the create/edit form.
 
 ## Creating a new entity
 
 To create a new entity:
 
-1. Open the entity search page.
+1. Open the **Entities** page.
 2. Select the entity type.
-3. Click **Create entity**.
+3. Open the **Add entity** tab. It can only be opened if you are allowed to create entities.
 4. Fill out the fields generated from the type definition.
 5. Click **Create**.
 
@@ -35,13 +35,15 @@ To read an existing entity:
 1. Select the entity type.
 2. Enter a search term.
 3. Click **Search**.
-4. Open one of the results to see the entity details.
+4. Use the icons next to a result to view, edit, or delete it. The details open within the result list.
+
+You can also search for entities on the **Search** page of the project.
 
 ## Updating an entity
 
 To update an entity:
 
-1. Open the entity details page.
+1. View the entity, or use the edit icon next to the result.
 2. Click **Edit**.
 3. Change the fields.
 4. Click **Save**.
@@ -52,8 +54,5 @@ Only the data fields from the active type definition are submitted back to the b
 
 To delete an entity:
 
-1. Open the entity details page.
-2. Click **Delete**.
-3. Confirm the deletion in the confirmation dialog.
-
-Deleting an entity uses the backend delete endpoint for the selected project and entity type.
+1. Click the delete icon next to the result.
+2. Confirm the deletion in the confirmation dialog.

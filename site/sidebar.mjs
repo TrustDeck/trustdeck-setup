@@ -1,7 +1,13 @@
 // The site has two sidebars. Both are passed to Starlight as one list;
 // src/routeData.ts shows only the one the current page belongs to.
 
-const page = (label, link, icon) => ({ label, link, attrs: { class: `td-icon td-icon-${icon}` } });
+// `de` is the German label. Pages without one show the English label in German too.
+const page = (label, link, icon, de) => ({
+  label,
+  link,
+  attrs: { class: `td-icon td-icon-${icon}` },
+  ...(de && { translations: { de } }),
+});
 const external = (label, link, icon) => ({
   label,
   link,
@@ -44,21 +50,27 @@ export const developerSidebar = (apiReference) => [
 export const userSidebar = [
   {
     label: 'User guide',
-    items: [page('Introduction', '/user/', 'home'), page('Project overview', '/user/project-overview/', 'list')],
+    translations: { de: 'Benutzerhandbuch' },
+    items: [
+      page('Introduction', '/user/', 'home', 'Einführung'),
+      page('Project overview', '/user/project-overview/', 'list', 'Projektübersicht'),
+    ],
   },
   {
     label: 'Projects',
+    translations: { de: 'Projekte' },
     items: [
-      page('Create a project', '/user/create-project/', 'plus'),
-      page('Create a group', '/user/create-group/', 'layers'),
-      page('Create and edit entities', '/user/entities/', 'package'),
+      page('Create a project', '/user/create-project/', 'plus', 'Projekt erstellen'),
+      page('Create a pseudonym domain', '/user/create-group/', 'layers', 'Pseudonym-Domäne erstellen'),
+      page('Create and edit entities', '/user/entities/', 'package', 'Entitäten erstellen und bearbeiten'),
     ],
   },
   {
     label: 'Permissions',
+    translations: { de: 'Berechtigungen' },
     items: [
-      page('Global permissions', '/user/global-permissions/', 'key'),
-      page('Project permissions', '/user/project-permissions/', 'users'),
+      page('Global permissions', '/user/global-permissions/', 'key', 'Globale Berechtigungen'),
+      page('Project permissions', '/user/project-permissions/', 'users', 'Projektberechtigungen'),
     ],
   },
 ];

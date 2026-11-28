@@ -1,6 +1,7 @@
 ---
 // Brand and search in a cell as wide as the sidebar, then a back button and a
-// breadcrumb built from the sidebar, then GitHub and the theme toggle.
+// breadcrumb built from the sidebar, then language, GitHub and the theme toggle.
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
@@ -26,19 +27,24 @@ const trail = (entries: Entry[]): Crumb[] | undefined => {
   }
 };
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const { sidebar, entry, hasSidebar } = Astro.locals.starlightRoute;
+const { sidebar, entry, hasSidebar, locale } = Astro.locals.starlightRoute;
+const { t } = Astro.locals;
 const { pathname } = Astro.url;
+// Start of the site in the current language, e.g. /trustdeck-setup/de
+const home = import.meta.env.BASE_URL.replace(/\/$/, '') + (locale ? `/${locale}` : '');
 const set: Crumb = isUserDocs(pathname)
-  ? { label: 'User Docs', href: `${base}/user/` }
-  : { label: 'Developer Docs', href: `${base}/start/` };
+  ? { label: t('td.userDocs'), href: `${home}/user/` }
+  : { label: t('td.devDocs'), href: `${home}/start/` };
+
+// The API reference exists only in English.
+const translatable = !pathname.includes('/rest-api/reference/');
 
 let crumbs: Crumb[] = [];
 if (pathname === set.href) crumbs = [{ label: set.label }];
-else if (pathname !== `${base}/`) crumbs = [set, ...((hasSidebar && trail(sidebar as Entry[])) || []), { label: entry.data.title }];
+else if (pathname !== `${home}/`) crumbs = [set, ...((hasSidebar && trail(sidebar as Entry[])) || []), { label: entry.data.title }];
 
 // Without a previous docs page in the history, the back button goes one level up.
-const up = crumbs.length > 1 ? crumbs[crumbs.length - 2].href : `${base}/`;
+const up = crumbs.length > 1 ? crumbs[crumbs.length - 2].href : `${home}/`;
 ---
 
 <div class="header td-header">
@@ -47,7 +53,7 @@ const up = crumbs.length > 1 ? crumbs[crumbs.length - 2].href : `${base}/`;
     <Search />
   </div>
   <nav class="td-crumbs" aria-label="Breadcrumb">
-    {crumbs.length > 0 && <a class="td-back" href={up} aria-label="Back" title="Back" />}
+    {crumbs.length > 0 && <a class="td-back" href={up} aria-label={t('td.back')} title={t('td.back')} />}
     <ol>
       {crumbs.map((c, i) => (
         <li>
@@ -61,6 +67,7 @@ const up = crumbs.length > 1 ? crumbs[crumbs.length - 2].href : `${base}/`;
     </ol>
   </nav>
   <div class="td-actions sl-hidden md:sl-flex print:hidden">
+    {translatable && <LanguageSelect />}
     <SocialIcons />
     <ThemeSelect />
   </div>
