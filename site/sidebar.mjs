@@ -16,6 +16,7 @@ export const developerSidebar = (apiReference) => [
       page('Home', '/start/', 'home'),
       page('What is TrustDeck?', '/overview/', 'book'),
       page('Quickstart', '/quickstart/', 'play'),
+      page('Core concepts', '/concepts/', 'layers'),
       page('Glossary', '/glossary/', 'list'),
     ],
   },
@@ -36,9 +37,8 @@ export const developerSidebar = (apiReference) => [
       external('Javadoc', 'https://javadoc.io/doc/org.trustdeck/client/2.1.0', 'book'),
     ],
   },
-  { label: 'Concepts', items: [page('Core concepts', '/concepts/', 'layers')] },
-  ...apiReference,
   { label: 'Deploy and operate', items: [page('Deploy', '/deploy/', 'server')] },
+  ...apiReference,
 ];
 
 export const userSidebar = [
