@@ -5,7 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "api-spec": "node scripts/build-api-spec.mjs",
-    "dev": "npm run api-spec && astro dev",
+    "dev": "npm run api-spec; astro dev",
     "build": "npm run api-spec && astro build",
     "preview": "astro preview"
   },

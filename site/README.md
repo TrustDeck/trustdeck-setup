@@ -16,6 +16,7 @@ npm run build      # static site in dist/
 
 `dev` and `build` first run `npm run api-spec`, which builds the API reference
 input (see below). Restart `npm run dev` after changing `api/` or `api-docs/`.
+`dev` starts the site even if the check finds problems. `build` stops at them.
 
 ## Where things are
 
