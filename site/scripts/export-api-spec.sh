@@ -10,6 +10,7 @@ set -euo pipefail
 site=$PWD
 backend=$(realpath "$1")
 log="$backend/target/export-api-spec.log"
+download="$backend/target/openapi.json"
 
 # A port other than the backend's usual 8080, so that a TrustDeck backend that
 # is already running cannot answer instead of the one started here.
@@ -58,14 +59,15 @@ finish() {
 }
 trap finish EXIT
 
-# Wait up to a minute for the backend, then save the spec. The file is only
-# written if the download works, so a failed run keeps the old spec.
+# Wait up to a minute for the backend, then download the spec.
 curl --silent --fail --retry 30 --retry-connrefused --retry-delay 2 \
-  --output "$site/api/openapi.json" \
+  --output "$download" \
   "http://localhost:$port/v3/api-docs"
 
+# Check the download and only then replace api/openapi.json, so a failed run
+# keeps the old spec.
 cd "$site"
-node scripts/save-spec.mjs api/openapi.json
+node scripts/save-spec.mjs "$download"
 node scripts/extract-actions.mjs "$backend/src/main/resources/application.yml"
 
 echo "Updated api/openapi.json and api/actions.json. Run 'npm run api-spec' to check api-docs/."

@@ -1,10 +1,20 @@
-// Saves a spec downloaded from the backend as api/openapi.json.
+// Checks a spec downloaded from the backend and saves it as api/openapi.json.
 // Called by export-api-spec.sh.
 //
 // Usage: node scripts/save-spec.mjs <downloaded spec>
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const spec = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const file = process.argv[2];
+
+let spec;
+try {
+  spec = JSON.parse(readFileSync(file, 'utf8'));
+} catch (error) {
+  fail(`${file} is not valid JSON (download incomplete?): ${error.message}`);
+}
+if (!spec.paths || Object.keys(spec.paths).length === 0) {
+  fail(`${file} has no endpoints in "paths".`);
+}
 
 // springdoc adds the address it was called at, e.g. http://localhost:18080.
 // That belongs to the export, not to the API.
@@ -21,3 +31,8 @@ if (jsonNode?.properties) {
 }
 
 writeFileSync('api/openapi.json', JSON.stringify(spec, null, 2) + '\n');
+
+function fail(message) {
+  console.error(`ERROR: ${message}`);
+  process.exit(1);
+}
