@@ -56,20 +56,26 @@ What the endpoint does, in a few sentences of Markdown.
   list of `label` and `code`. See `api-docs/pseudonyms/searchPseudonyms.md`.
 
 `npm run api-spec` fails when an endpoint has no file, a file has no endpoint
-(renamed or removed), or a permission is not in `api/actions.json`.
+(renamed or removed), a file has no front matter, a folder is not a group in
+`api-docs/_api.md`, or a permission is not in `api/actions.json`.
 `npm run api-spec -- --strict` also lists the endpoints that are not described yet.
 
 ## Updating the API spec
 
 After a backend release, run the workflow **Update API spec** (Actions tab) with
-the release tag. It exports the spec of that version and checks `api-docs/`
-against it. The log shows what changed. It does not push anything yet.
+the tag of the new version, e.g. `v2.7.1`. It exports the spec of that version
+and checks `api-docs/` against it. The log shows what changed. It does not push
+anything yet.
 
-Locally, with Java 21, Maven and Node:
+Locally, with Java 21, Maven, curl and Node:
 
 ```bash
 bash scripts/export-api-spec.sh <path to a trustdeck-backend checkout>
 ```
+
+The script builds and starts the backend on port 18080, so that port must be
+free. If the backend does not start, the script shows the end of its log.
+`api/openapi.json` is only replaced by a complete download.
 
 Then commit the changes in `api/` and add or rename files in `api-docs/` where
 `npm run api-spec` fails.
