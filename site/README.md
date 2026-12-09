@@ -53,7 +53,7 @@ What the endpoint does, in a few sentences of Markdown.
   endpoint. Codes all endpoints share are explained on
   `src/content/docs/rest-api/errors.md`.
 - `examples` (optional): curl examples that replace the generated ones, as a
-  list of `label` and `code`. See `api-docs/pseudonyms/searchPseudonyms.md`.
+  list of `label` and `code`. See `api-docs/pseudonyms/searchPseudonymsPage.md`.
 
 `npm run api-spec` fails when an endpoint has no file, a file has no endpoint
 (renamed or removed), a file has no front matter, a folder is not a group in
