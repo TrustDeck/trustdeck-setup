@@ -12,7 +12,7 @@ const api = readMarkdown('api-docs/_api.md');
 const pages = readEndpointPages('api-docs');
 const operations = operationsById(spec);
 
-const problems = findProblems(operations, pages, actions);
+const problems = findProblems(operations, pages, actions, api);
 
 addApiInfo(spec, api);
 describeJsonNodeAsObject(spec);
@@ -33,6 +33,9 @@ function readJson(file) {
 function readMarkdown(file) {
   const text = readFileSync(file, 'utf8');
   const end = text.indexOf('\n---', 3);
+  if (!text.startsWith('---') || end === -1) {
+    throw new Error(`${file} must start with front matter between two '---' lines`);
+  }
   return { meta: parse(text.slice(3, end)) ?? {}, body: text.slice(end + 4).trim() };
 }
 
@@ -70,10 +73,12 @@ function operationsById(spec) {
 // ---------- Checking (changes nothing) ----------
 
 // Finds what an update of the backend can break: endpoints without a file,
-// files whose endpoint is gone, and permissions that no longer exist.
-function findProblems(operations, pages, actions) {
+// files whose endpoint is gone, and permissions that no longer exist. Also
+// folders that are no group in _api.md.
+function findProblems(operations, pages, actions, api) {
   const problems = [];
   const documented = new Set(pages.map((page) => page.operationId));
+  const groups = new Set(api.meta.tags.map((tag) => tag.name));
 
   for (const [operationId, { method, path }] of operations) {
     if (!documented.has(operationId)) {
@@ -83,6 +88,9 @@ function findProblems(operations, pages, actions) {
   for (const page of pages) {
     if (!operations.has(page.operationId)) {
       problems.push(`${page.file}: the spec has no operation '${page.operationId}' (renamed or removed?)`);
+    }
+    if (!groups.has(page.group)) {
+      problems.push(`${page.file}: the folder is no group in api-docs/_api.md`);
     }
     for (const permission of page.meta.permissions ?? []) {
       const [scope, action] = permission.split(' ');
