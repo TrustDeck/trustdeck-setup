@@ -8,7 +8,6 @@ on:
       backend-ref:
         description: Backend tag or branch, e.g. v2.7.1
         required: true
-        default: v2.7.1
   # For testing before the workflow is on main; remove before merging.
   push:
     branches: [starlight-documentation-site]
@@ -19,12 +18,14 @@ permissions:
 jobs:
   export:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/checkout@v7
         with:
           repository: TrustDeck/trustdeck-backend
+          # A push has no inputs. The fallback goes together with the push trigger.
           ref: ${{ inputs.backend-ref || 'v2.7.1' }}
           path: backend
 
@@ -32,10 +33,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: maven
+          cache-dependency-path: backend/pom.xml
 
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
 
       - name: Export the spec
         working-directory: site
@@ -44,7 +49,7 @@ jobs:
           bash scripts/export-api-spec.sh ../backend
 
       - name: Show what changed
-        run: git diff --stat site/api
+        run: git diff site/api
 
       - name: Check the endpoint docs
         working-directory: site
