@@ -30,10 +30,9 @@ export KEYCLOAK_HOSTNAME=http://127.0.0.1:9
 export DATABASE_TRUSTDECK_HOST=127.0.0.1
 export HTTP_PROXY= HTTPS_PROXY= NO_PROXY=
 
-# Start the backend in the background, with a formatted spec of the /api endpoints.
+# Start the backend in the background, with a spec of the /api endpoints only.
 java -jar target/trustdeck-*.jar \
   --springdoc.paths-to-match='/api/**' \
-  --springdoc.writer-with-default-pretty-printer=true \
   > "$log" 2>&1 &
 backend_pid=$!
 
@@ -47,6 +46,7 @@ curl --silent --fail --retry 30 --retry-connrefused --retry-delay 2 \
   http://localhost:8080/v3/api-docs
 
 cd "$site"
+node scripts/save-spec.mjs api/openapi.json
 node scripts/extract-actions.mjs "$backend/src/main/resources/application.yml"
 
 echo "Updated api/openapi.json and api/actions.json. Run 'npm run api-spec' to check api-docs/."

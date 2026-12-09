@@ -15,6 +15,7 @@ const operations = operationsById(spec);
 const problems = findProblems(operations, pages, actions);
 
 addApiInfo(spec, api);
+describeJsonNodeAsObject(spec);
 for (const page of pages) {
   if (operations.has(page.operationId)) addPageToOperation(operations.get(page.operationId).operation, page);
 }
@@ -110,6 +111,14 @@ function addApiInfo(spec, api) {
       description: 'Access token from the Keycloak realm of your TrustDeck instance.',
     },
   };
+}
+
+// Fields of type JsonNode hold any JSON. springdoc describes the Java class
+// JsonNode instead, with properties like "container" and "pojo". Show a plain
+// object. Remove once the backend describes these fields itself.
+function describeJsonNodeAsObject(spec) {
+  const schemas = spec.components?.schemas ?? {};
+  if (schemas.JsonNode) schemas.JsonNode = { type: 'object' };
 }
 
 function addPageToOperation(operation, page) {
