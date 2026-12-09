@@ -20,4 +20,4 @@ editUrl: false
 
 [All endpoints](/trustdeck-setup/rest-api/endpoints/) · [API reference](/trustdeck-setup/rest-api/reference/) · [Core concepts](/trustdeck-setup/concepts/) · [Javadoc](https://javadoc.io/doc/org.trustdeck/client/2.1.0)
 
-Backend v2.7.1 · Java client 2.1.0
+Backend v2.12.1 · Java client 2.1.0

@@ -116,6 +116,19 @@ curl -i \
 
 If the token is accepted, you get `200` with the projects you can access, possibly an empty list. Other endpoints answer `403 Forbidden` if the permission is missing.
 
+### Acting for an end user
+
+When an application calls TrustDeck with its own token for one of its users, the audit trail only shows the application. Since backend v2.11.0 the application can name the end user in the `X-On-Behalf-Of` header:
+
+```bash
+curl -i \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -H "X-On-Behalf-Of: jane.doe" \
+  "${BASE_URL}/api/projects"
+```
+
+TrustDeck stores the value with the audit event of the request, cut to 256 characters. The value is only informational. The permissions are always those of the token.
+
 ## Troubleshooting
 
 ### `401 Unauthorized`

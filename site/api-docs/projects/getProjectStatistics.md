@@ -9,5 +9,7 @@ Returns the project's dates and remaining validity, the number of its domains
 and entity types, and the number of entities and pseudonyms, also per entity
 type and per domain.
 
-Entities and pseudonyms are only counted with `exact=true`, because that scans
-large tables. Otherwise their counts are `null`.
+The numbers of entities and pseudonyms come from counters that the database
+updates on every change. They are exact without scanning large tables. Deleted
+entities and entities of entity types the project does not own, for example of
+a base type, are not counted.

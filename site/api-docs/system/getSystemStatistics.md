@@ -11,4 +11,5 @@ memory use of the JVM.
 
 By default the record counts are estimates from PostgreSQL
 (`recordCountExact: false`). With `exact=true` every table is counted
-completely, which can take long for large tables.
+completely, which can take long for large tables. The pseudonym table is always
+counted exactly from the pseudonym counters, without a scan.
