@@ -6,6 +6,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const spec = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 
+// springdoc adds the address it was called at, e.g. http://localhost:18080.
+// That belongs to the export, not to the API.
+delete spec.servers;
+
 // springdoc lists the properties of the JsonNode schema in a different order on
 // every run. Sorting them keeps the file unchanged as long as the API is.
 // Remove once the backend describes JsonNode fields as plain objects.

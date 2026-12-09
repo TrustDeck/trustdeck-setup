@@ -11,6 +11,14 @@ site=$PWD
 backend=$(realpath "$1")
 log="$backend/target/export-api-spec.log"
 
+# A port other than the backend's usual 8080, so that a TrustDeck backend that
+# is already running cannot answer instead of the one started here.
+port=18080
+if curl --silent --output /dev/null "http://localhost:$port"; then
+  echo "Port $port is in use. Stop the program that uses it and try again." >&2
+  exit 1
+fi
+
 cd "$backend"
 
 # Build the backend. The generated database code (jOOQ) is committed,
@@ -32,6 +40,7 @@ export HTTP_PROXY= HTTPS_PROXY= NO_PROXY=
 
 # Start the backend in the background, with a spec of the /api endpoints only.
 java -jar target/trustdeck-*.jar \
+  --server.port=$port \
   --springdoc.paths-to-match='/api/**' \
   > "$log" 2>&1 &
 backend_pid=$!
@@ -53,7 +62,7 @@ trap finish EXIT
 # written if the download works, so a failed run keeps the old spec.
 curl --silent --fail --retry 30 --retry-connrefused --retry-delay 2 \
   --output "$site/api/openapi.json" \
-  http://localhost:8080/v3/api-docs
+  "http://localhost:$port/v3/api-docs"
 
 cd "$site"
 node scripts/save-spec.mjs api/openapi.json

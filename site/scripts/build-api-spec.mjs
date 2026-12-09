@@ -101,7 +101,6 @@ function addApiInfo(spec, api) {
   spec.info.title = api.meta.title;
   spec.info.description = api.body;
   spec.tags = api.meta.tags;
-  delete spec.servers; // springdoc's localhost URL
   spec.security = [{ bearerAuth: [] }];
   spec.components.securitySchemes = {
     bearerAuth: {
