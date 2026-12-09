@@ -36,8 +36,18 @@ java -jar target/trustdeck-*.jar \
   > "$log" 2>&1 &
 backend_pid=$!
 
-# Stop the backend when this script ends, also if a later step fails.
-trap 'kill "$backend_pid"' EXIT
+# When this script ends, also if a step fails: stop the backend, and after a
+# failure show the end of its log. The backend may have stopped already, so a
+# failing kill is ignored.
+finish() {
+  status=$?
+  kill "$backend_pid" 2>/dev/null || true
+  if [ "$status" -ne 0 ]; then
+    echo "Export failed. Last lines of the backend log ($log):" >&2
+    tail -n 50 "$log" >&2
+  fi
+}
+trap finish EXIT
 
 # Wait up to a minute for the backend, then save the spec. The file is only
 # written if the download works, so a failed run keeps the old spec.
