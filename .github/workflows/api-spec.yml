@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       backend-ref:
-        description: Backend tag or branch, e.g. v2.12.1
+        description: Backend tag or branch, e.g. v2.12.2
         required: true
   # For testing before the workflow is on main; remove before merging.
   push:
@@ -26,7 +26,7 @@ jobs:
         with:
           repository: TrustDeck/trustdeck-backend
           # A push has no inputs. The fallback goes together with the push trigger.
-          ref: ${{ inputs.backend-ref || 'v2.12.1' }}
+          ref: ${{ inputs.backend-ref || 'v2.12.2' }}
           path: backend
 
       - uses: actions/setup-java@v6

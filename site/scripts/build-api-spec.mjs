@@ -120,9 +120,10 @@ function addApiInfo(spec, api) {
   };
 }
 
-// Fields of type JsonNode hold any JSON. springdoc describes the Java class
-// JsonNode instead, with properties like "container" and "pojo". Show a plain
-// object. Remove once the backend describes these fields itself.
+// Fields of type JsonNode (an entity's data, a type definition) hold any JSON.
+// springdoc describes them with an empty schema, so the reference shows no type
+// and string examples. Show a plain object. Remove once the backend describes
+// these fields itself.
 function describeJsonNodeAsObject(spec) {
   const schemas = spec.components?.schemas ?? {};
   if (schemas.JsonNode) schemas.JsonNode = { type: 'object' };

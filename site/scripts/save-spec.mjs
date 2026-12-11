@@ -20,16 +20,6 @@ if (!spec.paths || Object.keys(spec.paths).length === 0) {
 // That belongs to the export, not to the API.
 delete spec.servers;
 
-// springdoc lists the properties of the JsonNode schema in a different order on
-// every run. Sorting them keeps the file unchanged as long as the API is.
-// Remove once the backend describes JsonNode fields as plain objects.
-const jsonNode = spec.components?.schemas?.JsonNode;
-if (jsonNode?.properties) {
-  jsonNode.properties = Object.fromEntries(
-    Object.entries(jsonNode.properties).sort(([a], [b]) => a.localeCompare(b)),
-  );
-}
-
 writeFileSync('api/openapi.json', JSON.stringify(spec, null, 2) + '\n');
 
 function fail(message) {

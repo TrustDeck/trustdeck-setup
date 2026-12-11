@@ -63,7 +63,7 @@ What the endpoint does, in a few sentences of Markdown.
 ## Updating the API spec
 
 After a backend release, run the workflow **Update API spec** (Actions tab) with
-the tag of the new version, e.g. `v2.12.1`. It exports the spec of that version
+the tag of the new version, e.g. `vX.Y.Z`. It exports the spec of that version
 and checks `api-docs/` against it. The log shows what changed. It does not push
 anything yet.
 
