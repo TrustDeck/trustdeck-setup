@@ -19,7 +19,7 @@ export default defineConfig({
     starlight({
       title: 'TrustDeck',
       description: 'Pseudonymization and identity management for medical research.',
-      logo: { src: './src/assets/trustdeck-logo.png', alt: 'TrustDeck', replacesTitle: false },
+      // The logo is drawn in components.css, inlined into the stylesheet so it shows without a load.
       favicon: '/favicon.png',
       // English at the root, German under /de/. Pages without a German version
       // show the English page with a notice.

@@ -1,5 +1,5 @@
 ---
-// Brand and search in a cell as wide as the sidebar, then a back button and a
+// Brand, docs-set switch and search in a cell as wide as the sidebar, then a back button and a
 // breadcrumb built from the sidebar, then language, GitHub and the theme toggle.
 import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import Search from 'virtual:starlight/components/Search';
@@ -32,16 +32,21 @@ const { t } = Astro.locals;
 const { pathname } = Astro.url;
 // Start of the site in the current language, e.g. /trustdeck-setup/de
 const home = import.meta.env.BASE_URL.replace(/\/$/, '') + (locale ? `/${locale}` : '');
-const set: Crumb = isUserDocs(pathname)
-  ? { label: t('td.userDocs'), href: `${home}/user/` }
-  : { label: t('td.devDocs'), href: `${home}/start/` };
+const user = isUserDocs(pathname);
+const sets = [
+  { label: t('td.devDocs'), href: `${home}/start/`, icon: 'code', current: !user },
+  { label: t('td.userDocs'), href: `${home}/user/`, icon: 'users', current: user },
+];
+const set: Crumb = sets.find((s) => s.current)!;
+// The home page belongs to neither docs set, so it has no switch.
+const isHome = pathname === `${home}/`;
 
 // The API reference exists only in English.
 const translatable = !pathname.includes('/rest-api/reference/');
 
 let crumbs: Crumb[] = [];
 if (pathname === set.href) crumbs = [{ label: set.label }];
-else if (pathname !== `${home}/`) crumbs = [set, ...((hasSidebar && trail(sidebar as Entry[])) || []), { label: entry.data.title }];
+else if (!isHome) crumbs = [set, ...((hasSidebar && trail(sidebar as Entry[])) || []), { label: entry.data.title }];
 
 // Without a previous docs page in the history, the back button goes one level up.
 const up = crumbs.length > 1 ? crumbs[crumbs.length - 2].href : `${home}/`;
@@ -49,7 +54,19 @@ const up = crumbs.length > 1 ? crumbs[crumbs.length - 2].href : `${home}/`;
 
 <div class="header td-header">
   <div class="td-brand">
-    <SiteTitle />
+    <div class="td-brand-name">
+      <SiteTitle />
+      {!isHome && (
+        <details class="td-set-switch">
+          <summary>{set.label}</summary>
+          <ul aria-label={t('td.docSets')}>
+            {sets.map((s) => (
+              <li><a class={`td-icon td-icon-${s.icon}`} href={s.href} aria-current={s.current ? 'true' : undefined}>{s.label}</a></li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
     <Search />
   </div>
   <nav class="td-crumbs" aria-label="Breadcrumb">
@@ -74,6 +91,18 @@ const up = crumbs.length > 1 ? crumbs[crumbs.length - 2].href : `${home}/`;
 </div>
 
 <script>
+  // Close the docs-set switch on a click outside it or on Escape.
+  const switcher = document.querySelector<HTMLDetailsElement>('.td-set-switch');
+  document.addEventListener('click', (event) => {
+    if (switcher?.open && !switcher.contains(event.target as Node)) switcher.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && switcher?.open) {
+      switcher.open = false;
+      switcher.querySelector('summary')?.focus();
+    }
+  });
+
   // Go back in the history if the previous page belongs to these docs.
   const base = import.meta.env.BASE_URL;
   document.querySelector('.td-back')?.addEventListener('click', (event) => {
