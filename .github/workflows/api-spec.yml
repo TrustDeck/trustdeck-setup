@@ -1,19 +1,23 @@
-# Exports the REST API spec of a backend version and checks site/api-docs/ against it.
-# First step: read-only. It shows what changed in the log but does not push anything.
+# Exports the REST API spec of a backend version and opens a pull request if
+# site/api/ changed. Runs by hand or when the backend sends a "backend-release"
+# event with the tag in client_payload.ref.
 name: Update API spec
 
 on:
   workflow_dispatch:
     inputs:
       backend-ref:
-        description: Backend tag or branch, e.g. v2.12.2
+        description: Backend tag or branch, e.g. vX.Y.Z
         required: true
-  # For testing before the workflow is on main; remove before merging.
-  push:
-    branches: [starlight-documentation-site]
+  repository_dispatch:
+    types: [backend-release]
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+
+env:
+  BACKEND_REF: ${{ inputs.backend-ref || github.event.client_payload.ref }}
 
 jobs:
   export:
@@ -25,8 +29,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: TrustDeck/trustdeck-backend
-          # A push has no inputs. The fallback goes together with the push trigger.
-          ref: ${{ inputs.backend-ref || 'v2.12.2' }}
+          ref: ${{ env.BACKEND_REF }}
           path: backend
 
       - uses: actions/setup-java@v6
@@ -48,9 +51,17 @@ jobs:
           npm ci
           bash scripts/export-api-spec.sh ../backend
 
-      - name: Show what changed
-        run: git diff site/api
-
-      - name: Check the endpoint docs
-        working-directory: site
-        run: npm run api-spec
+      # Does nothing if site/api/ is unchanged. The docs build in the pull
+      # request shows where site/api-docs/ needs fixing.
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/api
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "api-spec/$BACKEND_REF"
+          git commit -m "updated api spec to backend $BACKEND_REF"
+          git push --set-upstream origin "api-spec/$BACKEND_REF"
+          gh pr create --fill

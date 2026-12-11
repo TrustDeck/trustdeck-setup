@@ -63,9 +63,11 @@ What the endpoint does, in a few sentences of Markdown.
 ## Updating the API spec
 
 After a backend release, run the workflow **Update API spec** (Actions tab) with
-the tag of the new version, e.g. `vX.Y.Z`. It exports the spec of that version
-and checks `api-docs/` against it. The log shows what changed. It does not push
-anything yet.
+the tag of the new version, e.g. `vX.Y.Z`. The backend can also start it with a
+`repository_dispatch` event of type `backend-release` and the tag in
+`client_payload.ref`. The workflow exports the spec of that version and opens a
+pull request if `api/` changed. Its docs build only starts after **Approve
+workflows to run** in the pull request. If the build fails, fix `api-docs/` there.
 
 Locally, with Java 21, Maven, curl and Node:
 
