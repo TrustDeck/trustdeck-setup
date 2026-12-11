@@ -26,6 +26,8 @@ To create a new project:
 4. Confirm that a legal basis (e.g., a consent) exists for the project. A project can't be created without this confirmation.
 5. Confirm by clicking **Create project**
 
+![The form for a new project, filled in](../../../assets/user/create-project-en.png)
+
 ## After Creation
 
 Once the project is created:

@@ -16,13 +16,15 @@ So erstellen Sie eine neue Pseudonym-Domäne:
 3. Füllen Sie das Formular aus
 4. Klicken Sie auf **Pseudonym-Domäne erstellen**
 
+![Das Formular für eine neue Pseudonym-Domäne mit Pseudonym-Vorschau und Hierarchie](../../../../assets/user/create-domain-de.png)
+
 ## Felder des Formulars
 
 Das Formular ist in Abschnitte gegliedert.
 
 **Grundeinstellungen**
 
-- **Pseudonym-Domänenname** (Pflicht) – Name der Pseudonym-Domäne, mindestens 4 Zeichen
+- **Pseudonym-Domänenname** (Pflicht) – Name der Pseudonym-Domäne, mindestens 4 Zeichen. Erlaubt sind Buchstaben, Ziffern, `-`, `.` und `_`. Leerzeichen sind nicht möglich.
 - **Übergeordnete Pseudonym-Domäne** – Die Pseudonym-Domäne, unter der diese angelegt wird
 - **Präfix** (Pflicht) – Präfix der erzeugten Pseudonyme
 - **Beschreibung** – Optionale Beschreibung der Pseudonym-Domäne
@@ -38,15 +40,15 @@ Das Formular ist in Abschnitte gegliedert.
 - **Algorithmus** – Algorithmus, mit dem Pseudonyme erzeugt werden
 - **Alphabet** – Zeichenvorrat der Pseudonyme. Manche Algorithmen erfordern ihr eigenes Alphabet.
 - **Benutzerdefinierte Alphabetzeichen** – Jedes Zeichen, das in Pseudonymen vorkommen darf. Nur sichtbar bei einem benutzerdefinierten Alphabet.
-- **Max. Anzahl an Pseudonymen** – Geschätzte maximal benötigte Anzahl an Pseudonymen. Daraus wird die Pseudonym-Länge berechnet.
-- **Gewünschte Erfolgswahrscheinlichkeit** – Zielwahrscheinlichkeit, mit der ein zufälliges Pseudonym ohne Kollision erzeugt werden kann
 - **Zähler für fortlaufende Nummerierung** – Startwert des Zählers. Nur sichtbar beim Algorithmus für fortlaufende Nummern.
 
 **Erweiterte Optionen**
 
+- **Max. Anzahl an Pseudonymen** – Geschätzte maximal benötigte Anzahl an Pseudonymen. Daraus wird die Pseudonym-Länge berechnet.
+- **Gewünschte Erfolgswahrscheinlichkeit** – Zielwahrscheinlichkeit, mit der ein zufälliges Pseudonym ohne Kollision erzeugt werden kann
 - **Pseudonym-Länge** – Länge der Pseudonyme. Leer lassen, um die kürzeste Länge zu verwenden, die zu den beiden Werten oben passt.
 - **Salt-Länge** und **Salt** – Salt für die Pseudonymgenerierung. Lassen Sie den Salt leer, dann übernimmt TrustDeck das.
-- **Auffüllzeichen** – Zeichen, mit dem Pseudonyme aufgefüllt werden
+- **Auffüllzeichen** – Zeichen, mit dem Pseudonyme aufgefüllt werden. Nur sichtbar bei fortlaufenden Nummern und Hashwerten.
 - **Prüfziffer** – Ob erzeugte Pseudonyme eine Prüfziffer enthalten
 - **Länge enthält Prüfziffer** – Ob die Prüfziffer zur Pseudonym-Länge zählt
 - **Gültigkeit ab Startdatum erzwingen** und **Gültigkeit bis Enddatum erzwingen** – Ob die Gültigkeit der Pseudonyme innerhalb der Gültigkeit der Pseudonym-Domäne bleiben muss

@@ -35,7 +35,9 @@ To read an existing entity:
 1. Select the entity type.
 2. Enter a search term.
 3. Click **Search**.
-4. Use the icons next to a result to view, edit, or delete it. The details open within the result list.
+4. Use the icons next to a result to view, edit, or delete it, or to generate a pseudonym for it. The details open within the result list.
+
+![Search results on the Entities page](../../../assets/user/entities-en.png)
 
 You can also search for entities on the **Search** page of the project.
 

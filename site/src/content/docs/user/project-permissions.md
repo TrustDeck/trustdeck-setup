@@ -20,9 +20,11 @@ To grant access to a project:
 5. Click **Edit permissions** and assign the appropriate permissions
 6. Click **Save permissions**
 
+![Editing the project permissions of a user](../../../assets/user/project-permissions-en.png)
+
 ## Permission Levels
 
-Permissions can be configured at a granular level by selecting checkboxes.
+Each permission is a card with a switch. Select a card to switch it between granted and not granted. Changes only take effect after **Save permissions**.
 
 You can only grant permissions you hold yourself. The others are shown but can't be selected. Permissions the user already has can always be kept or removed, even if you don't hold them yourself.
 

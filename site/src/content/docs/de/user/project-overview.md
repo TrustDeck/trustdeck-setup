@@ -17,6 +17,8 @@ Von hier aus können Sie:
 
 Wenn Sie ein Projekt öffnen, gelangen Sie auf seine Seite **Suche**.
 
+![Die Seite Projekte mit drei Projekten](../../../../assets/user/projects-de.png)
+
 ## Keine Projekte verfügbar
 
 Werden keine Projekte angezeigt, steht auf der Seite **Keine Projekte verfügbar**. Sie haben dann noch keinen Zugriff auf ein Projekt.

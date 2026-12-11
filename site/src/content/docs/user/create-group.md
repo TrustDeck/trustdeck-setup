@@ -16,13 +16,15 @@ To create a new pseudonym domain:
 3. Fill out the form
 4. Click on **Create pseudonym domain**
 
+![The form for a new pseudonym domain with the pseudonym preview and the hierarchy](../../../assets/user/create-domain-en.png)
+
 ## Form Fields
 
 The form is divided into sections.
 
 **Basic settings**
 
-- **Pseudonym domain name** (required) – Name of the pseudonym domain, at least 4 characters
+- **Pseudonym domain name** (required) – Name of the pseudonym domain, at least 4 characters. Allowed are letters, digits, `-`, `.` and `_`. Spaces are not possible.
 - **Parent pseudonym domain** – The pseudonym domain under which this one will be created
 - **Prefix** (required) – Prefix used for generated pseudonyms
 - **Description** – Optional description of the pseudonym domain
@@ -38,15 +40,15 @@ The form is divided into sections.
 - **Algorithm** – Algorithm used for pseudonym generation
 - **Alphabet** – Character set used for pseudonyms. Some algorithms require their own alphabet.
 - **Custom alphabet characters** – Every character that may appear in pseudonyms. Only shown for a custom alphabet.
-- **Max. number of pseudonyms** – Estimated maximum number of pseudonyms needed. Used to calculate the pseudonym length.
-- **Desired success probability** – Target probability that a random pseudonym can be generated without collision
 - **Consecutive numbering counter** – Starting counter. Only shown for the consecutive-number algorithm.
 
 **Advanced options**
 
+- **Max. number of pseudonyms** – Estimated maximum number of pseudonyms needed. Used to calculate the pseudonym length.
+- **Desired success probability** – Target probability that a random pseudonym can be generated without collision
 - **PSN length** – Length of the pseudonyms. Leave empty to use the shortest length that fits the two values above.
 - **Salt length** and **Salt** – Salt used for pseudonym generation. Leave the salt empty to let TrustDeck handle it.
-- **Padding character** – Character used for padding pseudonyms
+- **Padding character** – Character used for padding pseudonyms. Only shown for consecutive numbers and hash values.
 - **Check digit** – Whether a check digit is included in generated pseudonyms
 - **Length includes check digit** – Whether the check digit counts toward the pseudonym length
 - **Enforce start-date validity** and **Enforce end-date validity** – Whether the validity of pseudonyms is kept within the validity of the pseudonym domain

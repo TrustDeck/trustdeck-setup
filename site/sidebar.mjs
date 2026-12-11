@@ -62,7 +62,10 @@ export const userSidebar = [
     items: [
       page('Create a project', '/user/create-project/', 'plus', 'Projekt erstellen'),
       page('Create a pseudonym domain', '/user/create-group/', 'layers', 'Pseudonym-Domäne erstellen'),
+      page('Define entity types', '/user/entity-types/', 'code', 'Entitätstypen festlegen'),
       page('Create and edit entities', '/user/entities/', 'package', 'Entitäten erstellen und bearbeiten'),
+      page('Manage pseudonyms', '/user/pseudonyms/', 'key', 'Pseudonyme verwalten'),
+      page('Import pseudonyms in batch', '/user/batch-import/', 'list', 'Pseudonyme stapelweise importieren'),
     ],
   },
   {

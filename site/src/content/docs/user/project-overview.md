@@ -17,6 +17,8 @@ From here you can:
 
 Opening a project takes you to its **Search** page.
 
+![The Projects page with three projects](../../../assets/user/projects-en.png)
+
 ## No Projects Available
 
 If no projects are shown, the page says **No projects available**. You currently do not have access to any projects.

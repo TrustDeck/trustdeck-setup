@@ -27,6 +27,8 @@ To assign global permissions to another user:
 5. Choose the appropriate permissions. Permissions you don't hold yourself can't be selected.
 6. Click **Save permissions**
 
+![Editing the global permissions of a user](../../../assets/user/global-permissions-en.png)
+
 ## After assigning permissions
 
 Once global permissions are assigned, the user can, for example:

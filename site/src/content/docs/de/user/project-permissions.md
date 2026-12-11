@@ -20,9 +20,11 @@ So vergeben Sie Zugriff auf ein Projekt:
 5. Klicken Sie auf **Berechtigungen bearbeiten** und vergeben Sie die passenden Berechtigungen
 6. Klicken Sie auf **Berechtigungen speichern**
 
+![Projektberechtigungen einer Person bearbeiten](../../../../assets/user/project-permissions-de.png)
+
 ## Feinabstufung
 
-Berechtigungen werden einzeln über Checkboxen vergeben.
+Jede Berechtigung ist eine Karte mit einem Schalter. Wählen Sie eine Karte aus, um zwischen vergeben und nicht vergeben zu wechseln. Änderungen werden erst mit **Berechtigungen speichern** übernommen.
 
 Sie können nur Berechtigungen vergeben, die Sie selbst haben. Die übrigen werden angezeigt, lassen sich aber nicht auswählen. Berechtigungen, die die Person bereits hat, können Sie immer behalten oder entfernen, auch wenn Sie sie selbst nicht haben.
 

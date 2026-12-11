@@ -35,7 +35,9 @@ So zeigen Sie eine vorhandene Entität an:
 1. Wählen Sie den Entitätstyp.
 2. Geben Sie einen Suchbegriff ein.
 3. Klicken Sie auf **Suchen**.
-4. Nutzen Sie die Symbole neben einem Ergebnis, um es anzuzeigen, zu bearbeiten oder zu löschen. Die Details öffnen sich direkt in der Ergebnisliste.
+4. Nutzen Sie die Symbole neben einem Ergebnis, um es anzuzeigen, zu bearbeiten oder zu löschen oder um ein Pseudonym dafür zu erzeugen. Die Details öffnen sich direkt in der Ergebnisliste.
+
+![Suchergebnisse auf der Seite Entitäten](../../../../assets/user/entities-de.png)
 
 Sie können Entitäten auch auf der Seite **Suche** des Projekts suchen.
 

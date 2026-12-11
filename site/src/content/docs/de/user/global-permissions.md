@@ -27,6 +27,8 @@ So vergeben Sie globale Berechtigungen an eine andere Person:
 5. Wählen Sie die passenden Berechtigungen. Berechtigungen, die Sie selbst nicht haben, können Sie nicht auswählen.
 6. Klicken Sie auf **Berechtigungen speichern**
 
+![Globale Berechtigungen einer Person bearbeiten](../../../../assets/user/global-permissions-de.png)
+
 ## Nach dem Vergeben
 
 Sobald die globalen Berechtigungen vergeben sind, kann die Person zum Beispiel:

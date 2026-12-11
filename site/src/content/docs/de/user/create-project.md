@@ -26,6 +26,8 @@ So erstellen Sie ein neues Projekt:
 4. Bestätigen Sie, dass für das Projekt eine Rechtsgrundlage (z. B. eine Einwilligung) vorliegt. Ohne diese Bestätigung kann kein Projekt erstellt werden.
 5. Klicken Sie auf **Projekt erstellen**
 
+![Das ausgefüllte Formular für ein neues Projekt](../../../../assets/user/create-project-de.png)
+
 ## Nach dem Erstellen
 
 Sobald das Projekt erstellt ist:
