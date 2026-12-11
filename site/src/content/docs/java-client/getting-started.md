@@ -10,12 +10,8 @@ The TrustDeck client gives Java applications synchronous access to domains, pseu
 - Java 21 or newer
 - A running TrustDeck backend. For a local one, follow the [Quickstart](/trustdeck-setup/quickstart/) up to step 4.
 
-| Client | Backend |
-|---|---|
-| **2.1.0** | v2.4.0 or newer (tested with v2.7.1). Estimated statistics need v2.5.0. |
-| 2.0.0 | v2.3.0 |
-
-The client and backend use independent version numbers.
+These pages describe client 2.3.0 with backend v2.12.1. The client and backend
+use independent version numbers.
 
 ## 1. Add the dependency
 
@@ -25,7 +21,7 @@ Released versions are obtained from Maven Central and do not require repository-
 <dependency>
   <groupId>org.trustdeck</groupId>
   <artifactId>client</artifactId>
-  <version>2.1.0</version>
+  <version>2.3.0</version>
 </dependency>
 ```
 
@@ -112,5 +108,5 @@ The [Quickstart](/trustdeck-setup/quickstart/#5-create-a-project-a-domain-and-a-
 
 - [Usage](/trustdeck-setup/java-client/usage/): project scopes, pseudonyms, entities, statistics
 - [Permissions](/trustdeck-setup/java-client/permissions/)
-- [Javadoc 2.1.0](https://javadoc.io/doc/org.trustdeck/client/2.1.0)
+- [Javadoc 2.3.0](https://javadoc.io/doc/org.trustdeck/client/2.3.0)
 - [Client repository](https://github.com/TrustDeck/trustdeck-client): source and a complete example (`mvn clean compile exec:java`)

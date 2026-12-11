@@ -91,10 +91,11 @@ ProjectStatistics projectStatistics = trustdeck.project("research").getStatistic
 SystemStatistics systemStatistics = trustdeck.system().getStatistics();
 ```
 
-By default the statistics avoid scanning large tables, so they can be sampled frequently: project statistics leave the entity and pseudonym counts `null`, and system statistics report PostgreSQL's live-row estimates (`recordCountExact = false`) together with a running insert counter per table (`insertedRecordCount`). Request exact counts explicitly when needed. This scans the tables and can take long for large projects:
+Project statistics always contain the entity and pseudonym counts. The backend reads them from counters, so they are exact without scanning tables. `getStatistics(true)` on a project scope is not needed. The backend ignores the flag.
+
+System statistics report PostgreSQL's live-row estimates by default (`recordCountExact = false`) together with a running insert counter per table (`insertedRecordCount`). Only the pseudonym table is always counted exactly. Request exact counts for all tables when needed. This scans the tables and can take long:
 
 ```java
-ProjectStatistics exactProject = trustdeck.project("research").getStatistics(true);
 SystemStatistics exactSystem = trustdeck.system().getStatistics(true);
 ```
 
