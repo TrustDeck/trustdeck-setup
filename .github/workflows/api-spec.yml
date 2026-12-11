@@ -1,0 +1,67 @@
+# Exports the REST API spec of a backend version and opens a pull request if
+# site/api/ changed. Runs by hand or when the backend sends a "backend-release"
+# event with the tag in client_payload.ref.
+name: Update API spec
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend-ref:
+        description: Backend tag or branch, e.g. vX.Y.Z
+        required: true
+  repository_dispatch:
+    types: [backend-release]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BACKEND_REF: ${{ inputs.backend-ref || github.event.client_payload.ref }}
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: TrustDeck/trustdeck-backend
+          ref: ${{ env.BACKEND_REF }}
+          path: backend
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Export the spec
+        working-directory: site
+        run: |
+          npm ci
+          bash scripts/export-api-spec.sh ../backend
+
+      # Does nothing if site/api/ is unchanged. The docs build in the pull
+      # request shows where site/api-docs/ needs fixing.
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/api
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "api-spec/$BACKEND_REF"
+          git commit -m "updated api spec to backend $BACKEND_REF"
+          git push --set-upstream origin "api-spec/$BACKEND_REF"
+          gh pr create --fill
