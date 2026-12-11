@@ -6,7 +6,7 @@ Source of https://trustdeck.github.io/trustdeck-setup/, built with
 
 ## Run locally
 
-Needs Node 22.
+Needs Node 22.23.4 or newer.
 
 ```bash
 npm ci

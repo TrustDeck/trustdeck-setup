@@ -2,7 +2,7 @@
   "name": "trustdeck-docs",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=22.23.4" },
   "scripts": {
     "api-spec": "node scripts/build-api-spec.mjs",
     "dev": "npm run api-spec; astro dev",
