@@ -160,34 +160,27 @@ Add the client from Maven Central to your project (Java 21 or newer):
 </dependency>
 ```
 
-The client gets its tokens through an `AccessTokenProvider`. This one uses the service account of the `trustdeck` client, the one you gave permissions in step 4:
+This example logs in with the service account of the `trustdeck` client, the one you gave permissions in step 4:
 
 ```java title="src/main/java/example/Quickstart.java"
 package example;
 
-import java.net.URI;
-import java.net.URLEncoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.trustdeck.client.AccessTokenProvider;
 import org.trustdeck.client.ProjectScope;
 import org.trustdeck.client.TrustDeckClient;
+import org.trustdeck.client.config.TrustDeckClientConfig;
 import org.trustdeck.client.model.Domain;
 import org.trustdeck.client.model.Project;
 import org.trustdeck.client.model.Pseudonym;
 
 public class Quickstart {
     public static void main(String[] args) {
-        AccessTokenProvider tokenProvider = () -> clientCredentialsToken(
+        TrustDeckClientConfig config = TrustDeckClientConfig.clientCredentials(
+            System.getenv("TRUSTDECK_SERVICE_URL"),
             System.getenv("TRUSTDECK_KEYCLOAK_URL"),
             System.getenv("TRUSTDECK_REALM"),
             System.getenv("TRUSTDECK_CLIENT_ID"),
             System.getenv("TRUSTDECK_CLIENT_SECRET"));
-        TrustDeckClient trustdeck = new TrustDeckClient(System.getenv("TRUSTDECK_SERVICE_URL"), tokenProvider);
+        TrustDeckClient trustdeck = new TrustDeckClient(config);
 
         // Domains belong to a project, so create the project first.
         trustdeck.projects().create(Project.builder()
@@ -207,24 +200,6 @@ public class Quickstart {
 
         Pseudonym read = studyA.pseudonyms(domain.getName()).get(psn.getPsn());
         System.out.println("Identifier: " + read.getIdentifierItem().getIdentifier());
-    }
-
-    // Requests a new token on every call. Cache it until shortly before it expires in real applications.
-    static String clientCredentialsToken(String keycloakUrl, String realm, String clientId, String clientSecret) {
-        String form = "grant_type=client_credentials"
-            + "&client_id=" + URLEncoder.encode(clientId, StandardCharsets.UTF_8)
-            + "&client_secret=" + URLEncoder.encode(clientSecret, StandardCharsets.UTF_8);
-        HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create(keycloakUrl + "/realms/" + realm + "/protocol/openid-connect/token"))
-            .header("Content-Type", "application/x-www-form-urlencoded")
-            .POST(HttpRequest.BodyPublishers.ofString(form))
-            .build();
-        try {
-            HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-            return new ObjectMapper().readTree(response.body()).get("access_token").asText();
-        } catch (Exception e) {
-            throw new IllegalStateException("Could not get a token from Keycloak", e);
-        }
     }
 }
 ```

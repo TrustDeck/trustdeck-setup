@@ -1,6 +1,6 @@
 ---
 title: Usage
-description: Project scopes, pseudonyms, domains, entities and statistics with the Java client.
+description: Project scopes, pseudonyms, searching, de-pseudonymization, domains, entities and statistics with the Java client.
 ---
 
 ## Project scopes
@@ -58,6 +58,85 @@ Pseudonym read = research.pseudonyms("research-domain").get(created1.getPsn());
 ```
 
 The same services can also be used to read, update, search and delete these resources.
+
+### Read all pseudonyms of a domain
+
+`streamBatch` reads a whole domain page by page and holds only one page in memory. Close the stream when you are done:
+
+```java
+try (Stream<Pseudonym> all = research.pseudonyms("research-domain").streamBatch(1000)) {
+    all.forEach(pseudonym -> System.out.println(pseudonym.getPsn()));
+}
+```
+
+`getBatchPage(cursor, size)` reads a single page. Start with the cursor `null` and pass the `nextCursor` of each page to get the next one. It is `null` on the last page:
+
+```java
+String cursor = null;
+do {
+    CursorPage<Pseudonym> page = research.pseudonyms("research-domain").getBatchPage(cursor, 1000);
+    page.items().forEach(pseudonym -> System.out.println(pseudonym.getPsn()));
+    cursor = page.nextCursor();
+} while (cursor != null);
+```
+
+With the size `null`, the backend's default page size is used (1,000). Both methods need client 2.2.0 and backend v2.8.0 or newer. They replace `getBatch()`, which was removed in client 2.2.0.
+
+## Search
+
+Pseudonym and entity searches return one page at a time. Pages are counted from 0:
+
+```java
+SearchResultPage<Pseudonym> pseudonyms = research.pseudonyms("research-domain").searchPage("RD-12", 0, 20);
+SearchResultPage<Entity> patients = research.entities("patient")
+    .searchPage("*", 0, 50, null, "attribute:familyName", "asc");
+```
+
+The backend counts matches only up to a limit (10,000 by default). If more match, `numberOfMatchesExceedsSearchLimit()` is `true` and `total()` is not the full number.
+
+The longer variant also takes these parameters. `null` selects the default:
+
+| Parameter | Values |
+|---|---|
+| `match` | `prefix` (default) or `contains` |
+| `sort` for pseudonyms | `pseudonym`, `identifier` or `idType` |
+| `sort` for entities | `relevance`, `trustDeckId`, `createdAt`, `updatedAt` or `attribute:<path>`, e.g. `attribute:address.city` |
+| `direction` | `asc` or `desc` |
+
+Sorting entities by an attribute fails with `422` if more entities match than the count limit, unless the attribute has `"sortIndex": true` in the type definition.
+
+The paged search needs client 2.2.0 or newer, for entities also backend v2.9.0.
+
+## De-pseudonymize
+
+These operations are for applications that show pseudonymized data and let authorized users reveal the original identities. They need client 2.3.0 and backend v2.11.0 or newer.
+
+`lookup` resolves many pseudonyms of one domain in a single request. Unknown values are left out of the result. The number of values per request is limited by the backend's batch length (50,000 by default):
+
+```java
+List<Pseudonym> found = research.pseudonyms("research-domain").lookup(List.of("RD-1", "RD-2"));
+```
+
+It requires `pseudonym:read` on the domain.
+
+`getByPseudonym` returns the entity a pseudonym belongs to. The pseudonym can be in the domain associated with the entity type, or in a domain linked to it through a [pseudonym chain](/trustdeck-setup/concepts/#cross-domain-pseudonym-linking):
+
+```java
+Entity patient = research.entities("patient").getByPseudonym("research-domain", "RD-1");
+```
+
+It requires `entity:read` on the entity type and `pseudonym:read` on the given domain. For a linked domain, it also requires `pseudonym:link` on that domain, and `pseudonym:read` and `pseudonym:link` on the associated domain.
+
+## Act for an end user
+
+When an application calls TrustDeck with its own account, the audit trail only shows that account. `onBehalfOf` returns a view of the client that also names the end user in the audit trail:
+
+```java
+List<Pseudonym> found = trustdeck.onBehalfOf("jane.doe")
+    .project("research").pseudonyms("research-domain").lookup(List.of("RD-1", "RD-2"));
+```
+
+The view shares connections and tokens with the original client, so you can create one per request. The name is only informational and does not change any permissions, see [Acting for an end user](/trustdeck-setup/rest-api/authentication/#acting-for-an-end-user). It needs client 2.3.0 and backend v2.11.0 or newer.
 
 ## Domains
 

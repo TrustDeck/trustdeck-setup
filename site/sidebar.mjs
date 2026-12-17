@@ -40,7 +40,7 @@ export const developerSidebar = (apiReference) => [
       page('Getting started', '/java-client/getting-started/', 'package'),
       page('Usage', '/java-client/usage/', 'code'),
       page('Permissions', '/java-client/permissions/', 'users'),
-      external('Javadoc', 'https://javadoc.io/doc/org.trustdeck/client/2.1.0', 'book'),
+      external('Javadoc', 'https://javadoc.io/doc/org.trustdeck/client', 'book'),
     ],
   },
   { label: 'Deploy and operate', items: [page('Deploy', '/deploy/', 'server')] },
