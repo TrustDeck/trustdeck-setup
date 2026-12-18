@@ -136,6 +136,8 @@ server {
     proxy_set_header X-Forwarded-Proto https;
     proxy_set_header Host              $host;
     proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host  $host;
+    proxy_set_header X-Forwarded-Port  443;
     proxy_redirect off;
 
     # Optional: fail-fast defaults, keep connection open longer
@@ -157,34 +159,18 @@ server {
         proxy_pass http://127.0.0.1:8080/v3/api-docs;
     }
 
-    location /auth {
-        # Might be different depending on your exact Keycloak version and setup
-        proxy_pass http://127.0.0.1:8081/auth/realms/master/protocol/openid-connect/certs;
+    # Keycloak is served under /auth (KEYCLOAK_RELATIVE_PATH). proxy_pass without a
+    # path passes the request path to Keycloak unchanged.
+    location /auth/ {
+        proxy_pass http://127.0.0.1:8081;
     }
 
-    location /admin/ {
-        proxy_pass http://127.0.0.1:8081/auth/admin/;
-    }
-
-    location /health {
-        proxy_pass http://127.0.0.1:9000/auth/health/ready;
-    }
-
-    location /js/ {
-        proxy_pass http://127.0.0.1:8081/auth/js/;
-    }
-
-    location /realms/ {
-        proxy_pass http://127.0.0.1:8081/auth/realms/;
-    }
-
-    location /resources/ {
-        proxy_pass http://127.0.0.1:8081/auth/resources/;
-    }
-
-    location /robots.txt {
-        proxy_pass http://127.0.0.1:8081/auth/robots.txt;
-    }
+    # Optional: allow the Keycloak admin console only from your internal network
+    # location /auth/admin/ {
+    #     allow 10.0.0.0/8;
+    #     deny  all;
+    #     proxy_pass http://127.0.0.1:8081;
+    # }
 
     # Optional: forward all other requests to the frontend (if also available, assumed to be on port 8082)
     location / {
