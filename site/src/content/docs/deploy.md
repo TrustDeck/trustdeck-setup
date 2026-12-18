@@ -172,6 +172,11 @@ server {
     #     proxy_pass http://127.0.0.1:8081;
     # }
 
+    # Readiness of Keycloak, from its management port
+    location = /health {
+        proxy_pass http://127.0.0.1:9000/auth/health/ready;
+    }
+
     # Optional: forward all other requests to the frontend (if also available, assumed to be on port 8082)
     location / {
         proxy_pass http://127.0.0.1:8082/;
