@@ -1,0 +1,13 @@
+---
+title: All endpoints
+description: Every TrustDeck REST endpoint on one page, filterable by path, method or task.
+tableOfContents: false
+---
+
+import EndpointIndex from '../../../components/EndpointIndex.astro';
+
+{/* For agents: the list is built from api/openapi.json. Its info.version names the backend version, last v2.12.2. */}
+
+Every endpoint of the backend. Select one to see its parameters and request examples, and for described endpoints also its permission and status codes. Press <kbd>/</kbd> to jump to the filter.
+
+<EndpointIndex />
