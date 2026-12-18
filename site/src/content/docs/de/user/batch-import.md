@@ -3,7 +3,7 @@ title: Pseudonyme stapelweise importieren
 description: Pseudonyme für viele Kennungen aus einer CSV- oder XLSX-Datei erstellen.
 ---
 
-Der Stapelimport erstellt Pseudonyme für alle Zeilen einer CSV- oder XLSX-Datei. Die Datei wird lokal verarbeitet und nie hochgeladen. Eine Datei darf bis zu 25 MB groß sein und bis zu 50.000 Zeilen haben.
+Der Stapelimport erstellt Pseudonyme für alle Zeilen einer CSV- oder XLSX-Datei. Die Datei wird in Ihrem Browser gelesen und nicht hochgeladen. An TrustDeck werden nur die zugeordneten Spalten der importierten Zeilen gesendet: Kennung, Kennungstyp und, falls zugeordnet, Pseudonym und Gültigkeit. Eine Datei darf bis zu 25 MB groß sein und bis zu 50.000 Zeilen haben.
 
 Alle Pseudonyme eines Imports werden in der Pseudonym-Domäne erstellt, die auf der Seite **Pseudonyme** unter **Suchkontext für Pseudonym-Domänen** ausgewählt ist.
 

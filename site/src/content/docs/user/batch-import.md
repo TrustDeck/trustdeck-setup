@@ -3,7 +3,7 @@ title: Import pseudonyms in batch
 description: Create pseudonyms for many identifiers from a CSV or XLSX file.
 ---
 
-The batch import creates pseudonyms for all rows of one CSV or XLSX file. The file is parsed locally and is never uploaded. A file can have up to 25 MB and 50,000 rows.
+The batch import creates pseudonyms for all rows of one CSV or XLSX file. The file is read in your browser and is not uploaded. Only the mapped columns of the rows you import are sent to TrustDeck: identifier, ID type and, if mapped, pseudonym and validity. A file can have up to 25 MB and 50,000 rows.
 
 All pseudonyms of an import are created in the pseudonym domain that is selected under **Pseudonym domain search context** on the **Pseudonyms** page.
 

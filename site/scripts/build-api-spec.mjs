@@ -1,6 +1,7 @@
 // Builds api/openapi.documented.json: the backend's spec (api/openapi.json) plus the
 // texts in api-docs/. Run by `npm run dev` and `npm run build`; the file format is
 // described in README.md. With --strict it also fails while endpoints are undescribed.
+// With --warn-only it reports problems but does not fail (used by `npm run dev`).
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
@@ -150,11 +151,13 @@ function addPageToOperation(operation, page) {
   if (page.body) description.push(page.body);
   operation.description = description.join('\n\n');
 
-  // Replaces springdoc's generic "200 OK" with the documented status codes.
+  // Replaces springdoc's generic "200 OK" with the documented status codes. A code
+  // springdoc also describes keeps its response schema; only the text is replaced.
   if (responses) {
+    const generated = operation.responses ?? {};
     operation.responses = {};
     for (const [code, text] of Object.entries(responses)) {
-      operation.responses[code] = { description: text };
+      operation.responses[code] = { ...generated[code], description: text };
     }
   }
 
@@ -176,5 +179,5 @@ function report(operations, pages, problems) {
     if (undescribed.length > 0) problems.push(`${undescribed.length} endpoints are not described yet`);
   }
   for (const problem of problems) console.error(`ERROR: ${problem}`);
-  process.exitCode = problems.length > 0 ? 1 : 0;
+  process.exitCode = problems.length > 0 && !process.argv.includes('--warn-only') ? 1 : 0;
 }

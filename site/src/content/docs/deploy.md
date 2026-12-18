@@ -78,11 +78,38 @@ Create the administrator's user in Keycloak, then grant them all global permissi
 
 The script restarts the backend container afterwards so that cached permissions are dropped. Rerunning it extends the permissions of that user.
 
+## 4. Remove the example users
+
+The databases are initialized from example data. Besides the example realm, it contains example users with passwords, also in Keycloak's `master` realm. These passwords are not secret.
+
+:::caution
+Before the installation can be reached from the network:
+
+- In the Keycloak admin console, delete all users you did not create yourself, in every realm including `master`. Keep the `service-account-…` users of clients you use.
+- Set new passwords for all accounts you keep, including the administrator account you log in with.
+- Check that `KEYCLOAK_CLIENT_SECRET` in `trustdeck.env` is your own value and not the example's.
+:::
+
 ## Stop
 
 ```bash
 ./trustdeck.sh prod stop
 ```
+
+## Restrict the published ports
+
+The compose files publish PostgreSQL (`5432`), Keycloak (`8081`, `8443`, `9000`) and the backend (`8080`) on all network interfaces of the server. Docker opens these ports past host firewalls such as `ufw`, so they are reachable from the network even if the firewall blocks them.
+
+:::caution
+If the reverse proxy runs on the same server, publish the ports on `127.0.0.1` only. In `docker/docker-compose.prod.yml` and `docker/docker-compose.app.yml`, prefix each port mapping:
+
+```yaml
+ports:
+  - "127.0.0.1:5432:5432"
+```
+
+The startup script and the reverse proxy reach the services through `127.0.0.1`. Keep the change when you update the backend repository. Changing the defaults is planned in [trustdeck-backend#163](https://github.com/TrustDeck/trustdeck-backend/issues/163).
+:::
 
 ## Set up your reverse proxy
 

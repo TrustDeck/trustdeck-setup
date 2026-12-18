@@ -127,14 +127,59 @@ Whoever creates a project or domain gets all permissions on it. Another user or 
 
 ## Other token flows
 
-Applications that acquire tokens through another OAuth flow can provide an `AccessTokenProvider` instead of Keycloak credentials:
-
-```java
-AccessTokenProvider tokenProvider = () -> acquireTokenFromApplicationAuthentication();
-TrustDeckClient trustdeck = new TrustDeckClient("https://trustdeck.example.com", tokenProvider);
-```
+If your application already gets its tokens elsewhere, for example from Spring Security, a secrets vault or an API gateway, give the client an `AccessTokenProvider` instead of Keycloak credentials. The client then calls it before each request. Use this also with clients older than 2.3.0, which have no built-in client credentials grant.
 
 The provider must return a current bearer token whenever `getAccessToken()` is called. The audience requirement from step 2 applies to these tokens too.
+
+This example gets a token for a service account with the client credentials grant, using only the JDK's HTTP client:
+
+```java title="src/main/java/example/TokenProviderExample.java"
+package example;
+
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.trustdeck.client.AccessTokenProvider;
+import org.trustdeck.client.TrustDeckClient;
+
+public class TokenProviderExample {
+    public static void main(String[] args) {
+        AccessTokenProvider tokenProvider = () -> clientCredentialsToken(
+            System.getenv("TRUSTDECK_KEYCLOAK_URL"),
+            System.getenv("TRUSTDECK_REALM"),
+            System.getenv("TRUSTDECK_CLIENT_ID"),
+            System.getenv("TRUSTDECK_CLIENT_SECRET"));
+        TrustDeckClient trustdeck = new TrustDeckClient(System.getenv("TRUSTDECK_SERVICE_URL"), tokenProvider);
+
+        System.out.println("Projects: " + trustdeck.projects().getAll().size());
+    }
+
+    // Requests a new token on every call. Cache it until shortly before it expires in real applications.
+    static String clientCredentialsToken(String keycloakUrl, String realm, String clientId, String clientSecret) {
+        String form = "grant_type=client_credentials"
+            + "&client_id=" + URLEncoder.encode(clientId, StandardCharsets.UTF_8)
+            + "&client_secret=" + URLEncoder.encode(clientSecret, StandardCharsets.UTF_8);
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(keycloakUrl + "/realms/" + realm + "/protocol/openid-connect/token"))
+            .header("Content-Type", "application/x-www-form-urlencoded")
+            .POST(HttpRequest.BodyPublishers.ofString(form))
+            .build();
+        try {
+            HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+            return new ObjectMapper().readTree(response.body()).get("access_token").asText();
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not get a token from Keycloak", e);
+        }
+    }
+}
+```
+
+With client 2.3.0 or newer and a Keycloak service account, the built-in grant from [step 3](#with-a-service-account) does the same and also caches the token.
 
 ## Next steps
 

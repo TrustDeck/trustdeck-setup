@@ -5,7 +5,7 @@
   "engines": { "node": ">=22.23.4" },
   "scripts": {
     "api-spec": "node scripts/build-api-spec.mjs",
-    "dev": "npm run api-spec; astro dev",
+    "dev": "node scripts/build-api-spec.mjs --warn-only && astro dev",
     "build": "npm run api-spec && astro build",
     "preview": "astro preview"
   },
