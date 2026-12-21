@@ -3,7 +3,7 @@
   "info": {
     "title": "TrustDeck API",
     "description": "Scalable trusted third party services for registration and pseudonymization of biomedical data.",
-    "version": "v2.13.0"
+    "version": "v2.13.4"
   },
   "paths": {
     "/api/projects/{projectAbbreviation}": {

@@ -199,6 +199,45 @@ server {
 Remember to set the URIs in the environment file accordingly.
 :::
 
+## Add the frontend
+
+The [frontend](https://github.com/TrustDeck/trustdeck-frontend) runs as its own container. The nginx example above forwards every request that isn't for the backend or Keycloak to it.
+
+```bash
+git clone https://github.com/TrustDeck/trustdeck-frontend.git
+cd trustdeck-frontend
+cp config/environment/trustdeck-frontend.env.example config/environment/trustdeck-frontend.env
+```
+
+Set the public URLs in `config/environment/trustdeck-frontend.env`. With the nginx example above and the realm `production`:
+
+| Variable | Example |
+|---|---|
+| `API_BASE_URL` | `https://your.server.com/api` |
+| `AUTHORITY_URL` | `https://your.server.com/auth/realms/production` |
+| `AUTHORITY_CLIENT` | `frontend` |
+| `AUTHORITY_REDIRECT_URI` | `https://your.server.com/callback` |
+| `AUTHORITY_SILENT_URI` | `https://your.server.com/silent-renew.html` |
+| `ACCOUNT_CONSOLE_URL` (optional) | `https://your.server.com/auth/realms/production/account/` |
+
+Then build and start it. It listens on `127.0.0.1:8082`:
+
+```bash
+docker compose -f docker/compose.yml up --build --force-recreate -d
+```
+
+The container reads these settings when it starts, so restart it after changing them.
+
+A realm created by backend v2.13.4 or later already has the client `frontend`. Its redirect URIs come from `TRUSTDECK_FRONTEND_URL` (see [Keycloak URLs](#keycloak-urls)). If that was empty, they are relative to Keycloak's host, which fits the nginx example above. For a realm created earlier or by hand, create the client as described in the frontend's [README](https://github.com/TrustDeck/trustdeck-frontend#keycloak-client).
+
+:::caution
+If the login page says "The sign-in service could not be reached", check that `AUTHORITY_URL` names an existing realm. Keycloak answers requests for a missing realm without CORS headers, so the browser reports a network error instead of a 404. This command must print `200`:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://your.server.com/auth/realms/production/.well-known/openid-configuration
+```
+:::
+
 ## Quick checks
 
 See the container state:
