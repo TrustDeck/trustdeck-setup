@@ -48,7 +48,12 @@ The paths are **relative to the repository root**, because the files are copied 
 | `KEYCLOAK_HOSTNAME` | Keycloak's public URL. The backend accepts only tokens whose issuer is `KEYCLOAK_HOSTNAME/realms/<realm>`. | `https://your.server.com/auth` |
 | `KEYCLOAK_RELATIVE_PATH` | Path Keycloak is served under | `/auth` |
 
-`KEYCLOAK_REALM_NAME` names the realm TrustDeck uses, for example `production`. If the realm does not exist, Keycloak creates it on every start, with the client `trustdeck` and the client secret `KEYCLOAK_CLIENT_SECRET`. An existing realm is never changed.
+`KEYCLOAK_REALM_NAME` names the realm TrustDeck uses, for example `production`. If the realm does not exist, Keycloak creates it on every start, with two clients:
+
+- `trustdeck`, the backend's confidential client, with the client secret `KEYCLOAK_CLIENT_SECRET`
+- `frontend`, the public client of the [frontend](https://github.com/TrustDeck/trustdeck-frontend). Set `TRUSTDECK_FRONTEND_URL` to the frontend's public URL, for example `https://your.server.com`. Its redirect URIs and web origins are derived from it. Without it, they are relative to Keycloak's own host.
+
+An existing realm is never changed, even if these settings change later.
 
 ## 2. Start prod-like mode
 
