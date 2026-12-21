@@ -48,6 +48,8 @@ The paths are **relative to the repository root**, because the files are copied 
 | `KEYCLOAK_HOSTNAME` | Keycloak's public URL. The backend accepts only tokens whose issuer is `KEYCLOAK_HOSTNAME/realms/<realm>`. | `https://your.server.com/auth` |
 | `KEYCLOAK_RELATIVE_PATH` | Path Keycloak is served under | `/auth` |
 
+`KEYCLOAK_REALM_NAME` names the realm TrustDeck uses, for example `production`. If the realm does not exist, Keycloak creates it on every start, with the client `trustdeck` and the client secret `KEYCLOAK_CLIENT_SECRET`. An existing realm is never changed.
+
 ## 2. Start prod-like mode
 
 ```bash
@@ -80,7 +82,7 @@ The script restarts the backend container afterwards so that cached permissions 
 
 ## 4. Replace the temporary administrator
 
-On the first start, Keycloak imports the realm `development` and creates an administrator in the `master` realm from `KEYCLOAK_BOOTSTRAP_ADMIN_USERNAME` and `KEYCLOAK_BOOTSTRAP_ADMIN_PASSWORD`. Keycloak marks this account as temporary and shows a warning in the admin console until it is replaced.
+On the first start, Keycloak creates the realm named in `KEYCLOAK_REALM_NAME` from the realm template in the backend repository. It also creates an administrator in the `master` realm from `KEYCLOAK_BOOTSTRAP_ADMIN_USERNAME` and `KEYCLOAK_BOOTSTRAP_ADMIN_PASSWORD`. Keycloak marks this account as temporary and shows a warning in the admin console until it is replaced.
 
 :::caution
 Before the installation can be reached from the network:
@@ -89,7 +91,7 @@ Before the installation can be reached from the network:
 - Check that `KEYCLOAK_CLIENT_SECRET` in `trustdeck.env` is your own value and not the one from the example file.
 :::
 
-`trustdeck.sh` logs in with the temporary administrator on every start to check a client scope. Once that account is deleted, it prints a warning you can ignore: the imported realm already has the scope.
+On every start, `trustdeck.sh` checks that the realm `KEYCLOAK_REALM_NAME` and the client `KEYCLOAK_CLIENT_ID` exist, and stops with an explanation if one is missing. It logs in with the temporary administrator for the client check. Once that account is deleted, it prints a warning instead, which you can ignore.
 
 ## Stop
 

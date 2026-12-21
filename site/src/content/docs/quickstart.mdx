@@ -51,7 +51,7 @@ For anything beyond local testing, change all passwords and secrets from the exa
 
 The script starts PostgreSQL and Keycloak, waits until both are healthy, then runs the backend in the foreground. It is ready when the log shows `Started Application`.
 
-On the first start, Keycloak imports a realm called `development`. It contains a confidential client `trustdeck` whose secret is set to `KEYCLOAK_CLIENT_SECRET`, and no users besides the client's service account. Keycloak also creates a temporary administrator from `KEYCLOAK_BOOTSTRAP_ADMIN_USERNAME` and `KEYCLOAK_BOOTSTRAP_ADMIN_PASSWORD`.
+On the first start, Keycloak creates the realm named in `KEYCLOAK_REALM_NAME` (`development` in the example file). It contains a confidential client `trustdeck` whose secret is set to `KEYCLOAK_CLIENT_SECRET`, and no users besides the client's service account. Keycloak also creates a temporary administrator from `KEYCLOAK_BOOTSTRAP_ADMIN_USERNAME` and `KEYCLOAK_BOOTSTRAP_ADMIN_PASSWORD`.
 
 | Service | URL |
 |---|---|
