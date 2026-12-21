@@ -78,17 +78,18 @@ Create the administrator's user in Keycloak, then grant them all global permissi
 
 The script restarts the backend container afterwards so that cached permissions are dropped. Rerunning it extends the permissions of that user.
 
-## 4. Remove the example users
+## 4. Replace the temporary administrator
 
-The databases are initialized from example data. Besides the example realm, it contains example users with passwords, also in Keycloak's `master` realm. These passwords are not secret.
+On the first start, Keycloak imports the realm `development` and creates an administrator in the `master` realm from `KEYCLOAK_BOOTSTRAP_ADMIN_USERNAME` and `KEYCLOAK_BOOTSTRAP_ADMIN_PASSWORD`. Keycloak marks this account as temporary and shows a warning in the admin console until it is replaced.
 
 :::caution
 Before the installation can be reached from the network:
 
-- In the Keycloak admin console, delete all users you did not create yourself, in every realm including `master`. Keep the `service-account-…` users of clients you use.
-- Set new passwords for all accounts you keep, including the administrator account you log in with.
-- Check that `KEYCLOAK_CLIENT_SECRET` in `trustdeck.env` is your own value and not the example's.
+- In the `master` realm, create your own administrator with the role `admin`, log in with it, and delete the temporary one.
+- Check that `KEYCLOAK_CLIENT_SECRET` in `trustdeck.env` is your own value and not the one from the example file.
 :::
+
+`trustdeck.sh` logs in with the temporary administrator on every start to check a client scope. Once that account is deleted, it prints a warning you can ignore: the imported realm already has the scope.
 
 ## Stop
 

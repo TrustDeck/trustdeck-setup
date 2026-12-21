@@ -51,12 +51,12 @@ For anything beyond local testing, change all passwords and secrets from the exa
 
 The script starts PostgreSQL and Keycloak, waits until both are healthy, then runs the backend in the foreground. It is ready when the log shows `Started Application`.
 
-The databases are initialized with an example Keycloak realm called `development`. It contains a confidential client `trustdeck` whose secret is set to `KEYCLOAK_CLIENT_SECRET` on first start.
+On the first start, Keycloak imports a realm called `development`. It contains a confidential client `trustdeck` whose secret is set to `KEYCLOAK_CLIENT_SECRET`, and no users besides the client's service account. Keycloak also creates a temporary administrator from `KEYCLOAK_BOOTSTRAP_ADMIN_USERNAME` and `KEYCLOAK_BOOTSTRAP_ADMIN_PASSWORD`.
 
 | Service | URL |
 |---|---|
 | TrustDeck backend | `http://localhost:8080` |
-| Keycloak (admin console: `KEYCLOAK_ADMIN_USER` / `KEYCLOAK_ADMIN_PASSWORD`) | `http://localhost:8081` |
+| Keycloak (admin console: `KEYCLOAK_BOOTSTRAP_ADMIN_USERNAME` / `KEYCLOAK_BOOTSTRAP_ADMIN_PASSWORD`) | `http://localhost:8081` |
 
 Check the backend in a second terminal:
 
@@ -148,7 +148,7 @@ curl "http://localhost:8080/api/domains/study-a-patients/pseudonyms?psn=SA-J02IP
 </TabItem>
 <TabItem label="Java client">
 
-{/* For agents: this tab was last walked through with client 2.3.0 against backend v2.12.2. */}
+{/* For agents: this tab was last walked through with client 2.3.0 against backend v2.13.0. */}
 
 Add the client from Maven Central to your project (Java 21 or newer):
 
