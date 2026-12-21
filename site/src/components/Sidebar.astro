@@ -1,0 +1,35 @@
+---
+// Starlight's sidebar in its own scroll area, plus a bar below it with links
+// that leave the site.
+// The switch between the two docs sets is in the header.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+
+const { t } = Astro.locals;
+const links = [
+  { label: t('td.source'), href: 'https://github.com/TrustDeck', icon: 'git' },
+  { label: t('td.reportProblem'), href: 'https://github.com/TrustDeck/trustdeck-backend/issues', icon: 'flag' },
+];
+---
+
+<div class="td-sidebar-scroll">
+  <Default />
+</div>
+
+<div class="td-sidebar-bar">
+  <ul aria-label={t('td.more')}>
+    {links.map((l) => (
+      <li><a class={`td-icon td-icon-${l.icon} td-external`} href={l.href} target="_blank" rel="noopener">{l.label}</a></li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  // In a long sidebar (deep in the API reference), bring the current page into view on load.
+  const pane = document.querySelector<HTMLElement>('.td-sidebar-scroll');
+  const current = pane?.querySelector<HTMLElement>('a[aria-current="page"]');
+  if (pane && current) {
+    const p = pane.getBoundingClientRect();
+    const c = current.getBoundingClientRect();
+    if (c.top < p.top || c.bottom > p.bottom) pane.scrollTop += c.top - p.top - p.height / 2;
+  }
+</script>
